@@ -1,4 +1,4 @@
 opencv-contrib-python
 mediapipe
-scikit-learn
+scikit-learn==1.10.0
 joblib
