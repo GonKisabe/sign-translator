@@ -12,6 +12,7 @@ history = deque(maxlen=15)
 word, last_added = "", None
 start, samples = None, []
 wait_hand_gone = False
+no_hand_since = None
 
 while True:
     ok, frame = cap.read()
@@ -19,6 +20,12 @@ while True:
         break
     frame = cv2.flip(frame, 1)
     hand = get_hand(frame)
+    if hand or start:
+        no_hand_since = None
+    elif no_hand_since is None:
+        no_hand_since = time.monotonic()
+    elif time.monotonic() - no_hand_since > 2 and word and not word.endswith(" "):
+        word += " "
     letter = "-"
 
     if start:                                   # โหมด J / Z
